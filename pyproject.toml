@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speakgate"
+version = "0.1.0"
+description = "Trust Before Action - a deterministic safety gate for what AI says and does next."
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "fredyee" }]
+keywords = [
+    "ai-safety",
+    "guardrail",
+    "utterance-gate",
+    "mcp",
+    "edge",
+    "trust-before-action",
+    "hallucination",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/fredyee/Aihcc-M-Guardrail"
+Repository = "https://github.com/fredyee/Aihcc-M-Guardrail"
+
+[tool.setuptools]
+packages = ["speakgate"]

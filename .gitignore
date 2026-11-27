@@ -1,0 +1,19 @@
+# Architecture / design docs stay out of version control (internal design artifacts)
+ARCHITECTURE.md
+**/ARCHITECTURE.md
+
+# Private held-out eval split (anti-gaming; never published)
+eval/dev_heldout.jsonl
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
