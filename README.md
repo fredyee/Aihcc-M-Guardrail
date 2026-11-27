@@ -132,8 +132,7 @@ conditions. It does not eliminate hallucination and does not guarantee safety.**
 
 v0.1 skeleton. The decision core, execution-receipt state machine, three-tier
 override, MCP proxy, smoke eval set, and latency bench are implemented and
-self-tested. The market side (who pays) is unvalidated -- see the roadmap in the
-project plan.
+self-tested.
 
 ## License
 
