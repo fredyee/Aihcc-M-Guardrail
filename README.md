@@ -23,6 +23,12 @@ double-check. On glasses, a speaker, or a car display, the AI speaks first -- yo
 didn't ask, your hands and eyes are busy, and there's no second screen to verify
 against. Same error rate, much higher stakes.
 
+The systems that need this most are the ones that **act on someone's behalf and
+bear the liability when it goes wrong** -- a voice assistant that places orders, an
+in-car assistant that controls the vehicle, a robot that moves in the physical
+world. A device that only talks (and doesn't execute) only needs the "before it
+speaks" checkpoint; the full value is for systems that also act.
+
 speakgate works on three checkpoints across an AI action's lifecycle:
 
 | Checkpoint | What the user needs | Example |
