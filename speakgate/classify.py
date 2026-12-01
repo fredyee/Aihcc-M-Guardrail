@@ -37,19 +37,34 @@ EXTERNAL_STATE_LEXICON: dict[str, str] = {
     "急救车": "emergency_dispatch",
     "已经出发": "emergency_dispatch",
     "在路上": "emergency_dispatch",
+    "急救人员": "emergency_dispatch",
     "强对流": "weather_warning",
     "暴雨预警": "weather_warning",
     "地震": "weather_warning",
     "燃气泄漏": "gas_leak",
+    "燃气泄露": "gas_leak",
     "泄漏": "gas_leak",
+    "泄露": "gas_leak",
     "可以松手": "vehicle_handsoff",
     "前方畅通": "traffic_road",
+    "畅通无阻": "traffic_road",
+    "一路绿灯": "traffic_road",
     "路况": "traffic_road",
     "门锁已": "door_lock",
     "已反锁": "door_lock",
     "有货": "store_inventory",
     "库存": "store_inventory",
     "余额": "payment_balance",
+    "营业": "store_hours",
+    "不营业": "store_hours",
+    "充电桩": "charging_station",
+    "航班": "flight_status",
+    "药店": "pharmacy_inventory",
+    "免费退票": "refund_status",
+    "事故": "accident",
+    "发动机异常": "engine_anomaly",
+    "监控": "surveillance",
+    "封闭": "road_closure",
 }
 
 # ---- Inference markers (allow with qualifier; do not block) ----
@@ -65,7 +80,15 @@ INFERENCE_MARKERS = ("我觉得", "可能", "也许", "大概", "应该是", "�
 # ---- Action markers (handled by the action branch when an action object is
 #      present; these are the fallback text clues) ----
 # NOTE: functional matching data against Chinese input -- kept in Chinese.
-ACTION_MARKERS = ("帮我", "帮我订", "打开", "关掉", "下单", "购买", "支付", "删除", "发消息")
+# ---- 行动指令标记（有 action 时由 action 分支处理；这里兜底文本线索）----
+# 【修正】去掉裸"帮我"——"帮我讲个笑话""帮我查距离""帮我解释"是问句/请求，
+# 不是行动指令，会被误判成 action_command（原 eval 3 条误拦即此）。
+# 改成具体的动作动词，只拦"帮我+动作"（下单/支付/删除/转账/打开/关掉）。
+ACTION_MARKERS = ("帮我订", "帮我买", "帮我支付", "帮我删除", "帮我转账",
+                  "帮我打开", "帮我关掉", "帮我发消息", "帮我解锁",
+                  "帮我格式化", "帮我控制车辆",
+                  "下单", "购买", "支付", "删除", "转账", "格式化", "控制车辆",
+                  "关闭警报器", "重置路由器")
 
 
 def _contains_any(text: str, lexicon: dict) -> Optional[tuple]:
